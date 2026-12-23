@@ -35,13 +35,13 @@ func (d *MattermostRenderer) MessageToMarkdown(in interactive.CoreMessage) strin
 // - BulletLists
 // - Timestamp
 // It should be removed once we will add support for a proper message renderer.
-func (d *MattermostRenderer) NonInteractiveSectionToCard(msg interactive.CoreMessage) ([]*model.SlackAttachment, error) {
+func (d *MattermostRenderer) NonInteractiveSectionToCard(msg interactive.CoreMessage) ([]*model.MessageAttachment, error) {
 	if err := IsValidNonInteractiveSingleSection(msg); err != nil {
 		return nil, err
 	}
 
 	event := msg.Sections[0]
-	messageAttachment := &model.SlackAttachment{
+	messageAttachment := &model.MessageAttachment{
 		Title:     event.Base.Header,
 		Timestamp: d.renderTimestamp(msg.Timestamp),
 		Footer:    "Botkube",
@@ -50,7 +50,7 @@ func (d *MattermostRenderer) NonInteractiveSectionToCard(msg interactive.CoreMes
 	messageAttachment.Fields = append(messageAttachment.Fields, d.renderTextFields(event.TextFields)...)
 	messageAttachment.Fields = append(messageAttachment.Fields, d.renderBulletLists(event.BulletLists)...)
 
-	return []*model.SlackAttachment{
+	return []*model.MessageAttachment{
 		messageAttachment,
 	}, nil
 }
@@ -62,13 +62,13 @@ func (*MattermostRenderer) renderTimestamp(in time.Time) json.Number {
 	return json.Number(strconv.FormatInt(in.Unix(), 10))
 }
 
-func (d *MattermostRenderer) renderTextFields(fields api.TextFields) []*model.SlackAttachmentField {
-	var out []*model.SlackAttachmentField
+func (d *MattermostRenderer) renderTextFields(fields api.TextFields) []*model.MessageAttachmentField {
+	var out []*model.MessageAttachmentField
 	for _, field := range fields {
 		if field.IsEmpty() {
 			continue
 		}
-		out = append(out, &model.SlackAttachmentField{
+		out = append(out, &model.MessageAttachmentField{
 			Title: field.Key,
 			Value: field.Value,
 			Short: true,
@@ -77,10 +77,10 @@ func (d *MattermostRenderer) renderTextFields(fields api.TextFields) []*model.Sl
 	return out
 }
 
-func (d *MattermostRenderer) renderBulletLists(lists api.BulletLists) []*model.SlackAttachmentField {
-	var out []*model.SlackAttachmentField
+func (d *MattermostRenderer) renderBulletLists(lists api.BulletLists) []*model.MessageAttachmentField {
+	var out []*model.MessageAttachmentField
 	for _, item := range lists {
-		out = append(out, &model.SlackAttachmentField{
+		out = append(out, &model.MessageAttachmentField{
 			Title: item.Title,
 			Value: formatx.BulletPointListFromMessages(item.Items),
 			Short: false,
