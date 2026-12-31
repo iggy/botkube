@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"github.com/bradleyfalzon/ghinstallation/v2"
-	"github.com/google/go-github/v53/github"
+	"github.com/google/go-github/v94/github"
 	"github.com/sirupsen/logrus"
 	"golang.org/x/oauth2"
 
