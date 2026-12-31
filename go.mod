@@ -30,7 +30,7 @@ require (
 	github.com/go-viper/mapstructure/v2 v2.6.0
 	github.com/gocarina/gocsv v0.0.0-20261219210347-8a613ccddcce
 	github.com/google/go-github/v53 v53.2.0
-	github.com/google/go-github/v90 v90.0.0
+	github.com/google/go-github/v94 v94.0.0
 	github.com/google/go-querystring v1.2.0
 	github.com/google/uuid v1.6.0
 	github.com/gookit/color v1.6.3
