@@ -19,7 +19,7 @@ func NewNotFoundPluginError(msg string, args ...any) *NotFoundPluginError {
 }
 
 // Error returns the error message.
-func (n NotFoundPluginError) Error() string {
+func (n *NotFoundPluginError) Error() string {
 	return n.msg
 }
 
