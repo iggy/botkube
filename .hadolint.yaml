@@ -1,0 +1,4 @@
+# Alpine repositories only keep the current package versions, so pinning
+# (DL3018) would break the build on every base image bump.
+ignored:
+  - DL3018
