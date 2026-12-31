@@ -65,7 +65,7 @@ require (
 	github.com/slack-go/slack v0.29.0
 	github.com/sourcegraph/conc v0.3.1-0.20261112113002-ace0614735f5
 	github.com/spf13/cobra v1.10.2
-	github.com/spf13/pflag v1.0.10
+	github.com/spf13/pflag v1.1.0
 	github.com/spiffe/spire v1.15.3
 	github.com/stretchr/testify v1.12.1
 	github.com/xeipuuv/gojsonschema v1.2.0
