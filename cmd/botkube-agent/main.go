@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"net/http"
 	"time"
 
 	"github.com/google/go-github/v94/github"
@@ -301,9 +300,7 @@ func run(ctx context.Context) (err error) {
 	}
 
 	// Start upgrade checker
-	ghCli, err := github.NewClient(github.WithHTTPClient(&http.Client{
-		Timeout: 1 * time.Minute,
-	}))
+	ghCli, err := github.NewClient(github.WithTimeout(1 * time.Minute))
 	if err != nil {
 		return fmt.Errorf("while creating GitHub client: %w", err)
 	}
