@@ -157,7 +157,4 @@ require (
 	sigs.k8s.io/yaml v1.6.0 // indirect
 )
 
-replace (
-	github.com/DanielTitkov/go-adaptive-cards => github.com/kubeshop/go-adaptive-cards v0.0.0-20231114223529-d6d8b980f0c8
-	github.com/iggy/botkube => ./..
-)
+replace github.com/iggy/botkube => ./..
