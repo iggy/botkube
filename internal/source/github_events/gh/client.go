@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"github.com/bradleyfalzon/ghinstallation/v2"
-	"github.com/google/go-github/v53/github"
+	"github.com/google/go-github/v94/github"
 	"github.com/sirupsen/logrus"
 	"golang.org/x/oauth2"
 
@@ -79,7 +79,7 @@ func NewClient(cfg *ClientConfig, log config.Logger) (*github.Client, error) {
 		return nil, err
 	}
 
-	httpClient := httpx.NewHTTPClient()
+	var opts []github.ClientOptionsFunc
 
 	switch {
 	case cfg.Auth.AccessToken != "":
@@ -87,39 +87,45 @@ func NewClient(cfg *ClientConfig, log config.Logger) (*github.Client, error) {
 			&oauth2.Token{AccessToken: cfg.Auth.AccessToken},
 		)
 
-		httpClient = &http.Client{
-			Transport: &oauth2.Transport{
-				Base:   http.DefaultTransport,
-				Source: oauth2.ReuseTokenSource(nil, ts),
-			},
-		}
+		opts = append(opts, github.WithTokenSource(oauth2.ReuseTokenSource(nil, ts)))
 	case cfg.Auth.App.ID != 0:
-		httpClient, err = createAppInstallationHTTPClient(cfg)
+		itr, err := createAppInstallationTransport(cfg)
 		if err != nil {
 			return nil, err
 		}
+		opts = append(opts, github.WithTransport(itr))
 	}
 
-	httpClient.Timeout = httpx.DefaultTimeout
+	opts = append(opts, github.WithTimeout(httpx.DefaultTimeout))
 
 	baseURL, uploadURL := cfg.BaseURL, cfg.UploadURL
 
-	if log.Level == "debug" {
-		httpClient.Transport = &LogRateLimitHeaders{
-			underlying: httpClient.Transport,
-			log:        loggerx.New(log),
+	if baseURL != "" || uploadURL != "" {
+		if uploadURL == "" { // often the baseURL is same as the uploadURL, so we do not require to provide both of them
+			uploadURL = baseURL
 		}
-	}
-	if baseURL == "" {
-		return github.NewClient(httpClient), nil
+
+		bURL, uURL := httpx.CanonicalURLPath(baseURL), httpx.CanonicalURLPath(uploadURL)
+		opts = append(opts, github.WithEnterpriseURLs(bURL, uURL))
 	}
 
-	if uploadURL == "" { // often the baseURL is same as the uploadURL, so we do not require to provide both of them
-		uploadURL = baseURL
+	if log.Level == "debug" {
+		opts = append(opts, github.WithTransport(&LogRateLimitHeaders{
+			underlying: http.DefaultTransport,
+			log:        loggerx.New(log),
+		}))
 	}
 
-	bURL, uURL := httpx.CanonicalURLPath(baseURL), httpx.CanonicalURLPath(uploadURL)
-	return github.NewEnterpriseClient(bURL, uURL, httpClient)
+	return github.NewClient(opts...)
+}
+
+func createAppInstallationTransport(cfg *ClientConfig) (http.RoundTripper, error) {
+	itr, err := ghinstallation.New(http.DefaultTransport, cfg.Auth.App.ID, cfg.Auth.App.InstallationID, []byte(cfg.Auth.App.PrivateKey))
+	if err != nil {
+		return nil, err
+	}
+
+	return itr, nil
 }
 
 var headers = map[string]struct{}{
