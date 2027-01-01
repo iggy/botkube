@@ -13,6 +13,14 @@ lint-fix:
 	@go mod verify
 	@golangci-lint run --timeout=10m --fix "./..."
 
+# Build the project. The default goal; CI runs this to catch compilation
+# errors that `go test ./...` would not (packages without test files are
+# not compiled by the test run).
+build: pre-build
+	@echo "Building Botkube"
+	@go build ./...
+	@echo "Build completed successfully"
+
 # test
 test: system-check
 	@go test -v  -race ./...
