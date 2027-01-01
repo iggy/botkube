@@ -287,7 +287,7 @@ func (e *PluginExecutor) collectConfigs(plugins []config.Plugin) ([]*executor.Co
 		}
 
 		configs = append(configs, &executor.Config{
-			RawYAML: raw,
+			RawYaml: raw,
 		})
 	}
 
