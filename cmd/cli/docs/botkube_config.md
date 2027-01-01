@@ -9,7 +9,7 @@ This command consists of multiple subcommands for working with Botkube configura
 ### Options
 
 ```
-  -h, --help   help for config
+  -h, --help[=true|false]   help for config
 ```
 
 ### Options inherited from parent commands

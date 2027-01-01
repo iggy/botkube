@@ -32,10 +32,10 @@ botkube config get > config.yaml
       --cfg-exporter-image-tag string        Tag of the Config Exporter job image (default "v9.99.9-dev")
       --cfg-exporter-poll-period duration    Interval used to check if Config Exporter job was finished (default 1s)
       --cfg-exporter-timeout duration        Maximum execution time for the Config Exporter job (default 1m0s)
-  -h, --help                                 help for get
+  -h, --help[=true|false]                    help for get
   -l, --label string                         Label used for identifying the Botkube pod (default "app=botkube")
   -n, --namespace string                     Namespace of Botkube pod (default "botkube")
-      --omit-empty-values                    Omits empty keys from printed configuration (default true)
+      --omit-empty-values[=true|false]       Omits empty keys from printed configuration (default true)
   -o, --output string                        Output format. One of: json | yaml (default "yaml")
 ```
 
