@@ -1,7 +1,7 @@
 name: Pull request Build
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
     branches:
       - "main"
@@ -207,17 +207,9 @@ jobs:
           go-version-file: "go.mod"
           cache: true
 
-      - name: Setup Go modules
-        uses: ./.github/actions/setup-go-mod-private
-        with:
-          access_token: ${{ secrets.E2E_TEST_GH_DEV_ACCOUNT_PAT }}
-          username: ${{ env.GIT_USER }}
-
-      - name: Pub/Sub auth
-        uses: "google-github-actions/auth@v3"
-        if: matrix.integration == 'teams'
-        with:
-          credentials_json: ${{ secrets.E2E_TEST_GCP_PUB_SUB_CREDENTIALS }}
+      - name: Setup Go modules for the e2e tests
+        working-directory: ./test
+        run: go mod download
 
       - name: Install Helm
         uses: azure/setup-helm@v5
