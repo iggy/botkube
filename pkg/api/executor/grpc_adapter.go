@@ -153,7 +153,7 @@ func (p *grpcClient) Execute(ctx context.Context, in ExecuteInput) (ExecuteOutpu
 				},
 			},
 			IncomingWebhook: &IncomingWebhookContext{
-				BaseSourceURL: in.Context.IncomingWebhook.BaseSourceURL,
+				BaseSourceUrl: in.Context.IncomingWebhook.BaseSourceURL,
 			},
 		},
 	}
@@ -257,7 +257,7 @@ func (p *grpcServer) Execute(ctx context.Context, request *ExecuteRequest) (*Exe
 			KubeConfig:               request.Context.KubeConfig,
 			Message:                  p.toMessageIfPresent(request.Context.Message),
 			IncomingWebhook: IncomingWebhookDetailsContext{
-				BaseSourceURL: request.Context.IncomingWebhook.BaseSourceURL,
+				BaseSourceURL: request.Context.IncomingWebhook.BaseSourceUrl,
 			},
 		},
 	})

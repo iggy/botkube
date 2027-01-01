@@ -216,10 +216,10 @@ func TestExecutorConfigMerging(t *testing.T) {
 		Command: "helm install",
 		Configs: []*executor.Config{
 			{
-				RawYAML: mustYAMLMarshal(t, configA),
+				RawYaml: mustYAMLMarshal(t, configA),
 			},
 			{
-				RawYAML: mustYAMLMarshal(t, configB),
+				RawYaml: mustYAMLMarshal(t, configB),
 			},
 		},
 		Context: executor.ExecuteInputContext{
@@ -259,7 +259,7 @@ func TestExecutorConfigMergingErrors(t *testing.T) {
 		},
 		Configs: []*executor.Config{
 			{
-				RawYAML: mustYAMLMarshal(t, configA),
+				RawYaml: mustYAMLMarshal(t, configA),
 			},
 		},
 	})

@@ -4,10 +4,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"log/slog"
-	"sort"
+	"maps"
+	"slices"
 	"strings"
-
-	"golang.org/x/exp/maps"
 
 	"github.com/iggy/botkube/internal/cli"
 )
@@ -28,8 +27,7 @@ func (j *JSONParser) ParseLine(line string) (msg string, lvl slog.Level, attrs [
 		msg = fmt.Sprint(m)
 	}
 
-	keys := maps.Keys(result)
-	sort.Strings(keys)
+	keys := slices.Sorted(maps.Keys(result))
 	for _, k := range keys {
 		switch k {
 		case "level", "msg", "time": // already processed

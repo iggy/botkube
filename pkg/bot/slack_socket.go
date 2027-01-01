@@ -113,8 +113,10 @@ func (b *SocketSlack) Start(ctx context.Context) error {
 	websocketClient := socketmode.New(b.client)
 
 	go func() {
-		socketRunErr := websocketClient.RunContext(ctx)
-		if socketRunErr != nil {
+		// RunContext returns only when the connection cannot be (re)established.
+		//nolint:staticcheck // SA4023: the comparison is flagged as always-true because of how
+		// RunContext is implemented, but the error is real and must not be dropped.
+		if socketRunErr := websocketClient.RunContext(ctx); socketRunErr != nil {
 			b.log.Errorf("while running socket client: %s", socketRunErr.Error())
 		}
 	}()
@@ -140,7 +142,9 @@ func (b *SocketSlack) Start(ctx context.Context) error {
 					b.log.Errorf("Invalid event %+v\n", event.Data)
 					continue
 				}
-				websocketClient.Ack(*event.Request)
+				if err := websocketClient.Ack(*event.Request); err != nil {
+					b.log.Errorf("while acknowledging event: %s", err.Error())
+				}
 				if eventsAPIEvent.Type == slackevents.CallbackEvent {
 					innerEvent := eventsAPIEvent.InnerEvent
 					switch ev := innerEvent.Data.(type) {
@@ -213,7 +217,9 @@ func (b *SocketSlack) Start(ctx context.Context) error {
 					continue
 				}
 
-				websocketClient.Ack(*event.Request)
+				if err := websocketClient.Ack(*event.Request); err != nil {
+					b.log.Errorf("while acknowledging interaction: %s", err.Error())
+				}
 
 				switch callback.Type {
 				case slack.InteractionTypeBlockActions:

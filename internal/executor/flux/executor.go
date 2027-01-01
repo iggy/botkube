@@ -11,6 +11,7 @@ import (
 	"github.com/iggy/botkube/internal/executor/x/state"
 
 	"github.com/allegro/bigcache/v3"
+
 	"github.com/iggy/botkube/pkg/api"
 	"github.com/iggy/botkube/pkg/api/executor"
 	"github.com/iggy/botkube/pkg/loggerx"

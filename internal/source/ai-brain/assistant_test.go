@@ -3,9 +3,10 @@ package aibrain
 import (
 	"testing"
 
-	"github.com/iggy/botkube/pkg/loggerx"
 	"github.com/sashabaranov/go-openai"
 	"github.com/stretchr/testify/assert"
+
+	"github.com/iggy/botkube/pkg/loggerx"
 )
 
 func TestTrimCitations(t *testing.T) {

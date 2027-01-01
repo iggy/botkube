@@ -6,9 +6,10 @@ import (
 	"fmt"
 
 	"github.com/gookit/color"
-	"github.com/iggy/botkube/pkg/plugin"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
+
+	"github.com/iggy/botkube/pkg/plugin"
 )
 
 const (

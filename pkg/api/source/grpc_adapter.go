@@ -362,8 +362,8 @@ func sourceContextToGRPC(in CommonSourceContext) *SourceContext {
 		ClusterName:              in.ClusterName,
 		SourceName:               in.SourceName,
 		IncomingWebhook: &IncomingWebhookContext{
-			BaseURL:          in.IncomingWebhook.BaseURL,
-			FullURLForSource: in.IncomingWebhook.FullURLForSource,
+			BaseUrl:          in.IncomingWebhook.BaseURL,
+			FullUrlForSource: in.IncomingWebhook.FullURLForSource,
 		},
 	}
 }
@@ -376,8 +376,8 @@ func sourceContextFromGRPC(in *SourceContext) CommonSourceContext {
 	var incomingWebhook IncomingWebhookDetailsContext
 	if in.IncomingWebhook != nil {
 		incomingWebhook = IncomingWebhookDetailsContext{
-			BaseURL:          in.IncomingWebhook.BaseURL,
-			FullURLForSource: in.IncomingWebhook.FullURLForSource,
+			BaseURL:          in.IncomingWebhook.BaseUrl,
+			FullURLForSource: in.IncomingWebhook.FullUrlForSource,
 		}
 	}
 

@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/hashicorp/go-plugin"
+
 	aibrain "github.com/iggy/botkube/internal/source/ai-brain"
 	"github.com/iggy/botkube/pkg/api"
 	"github.com/iggy/botkube/pkg/api/executor"

@@ -3,7 +3,7 @@ package interactive
 import (
 	"fmt"
 
-	"golang.org/x/exp/slices"
+	"slices"
 
 	"github.com/iggy/botkube/pkg/api"
 	"github.com/iggy/botkube/pkg/config"

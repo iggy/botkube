@@ -54,7 +54,7 @@ func TestMergeExecutorConfigsWithDefaults(t *testing.T) {
 	// given
 	var cfgs []*executor.Config
 	for _, data := range fixInputConfig {
-		cfgs = append(cfgs, &executor.Config{RawYAML: data})
+		cfgs = append(cfgs, &executor.Config{RawYaml: data})
 	}
 
 	// when
@@ -70,7 +70,7 @@ func TestMergeExecutorConfigs(t *testing.T) {
 	// given
 	var cfgs []*executor.Config
 	for _, data := range fixInputConfig {
-		cfgs = append(cfgs, &executor.Config{RawYAML: data})
+		cfgs = append(cfgs, &executor.Config{RawYaml: data})
 	}
 
 	// when
@@ -86,7 +86,7 @@ func TestMergeSourceConfigsWithDefaults(t *testing.T) {
 	// given
 	var cfgs []*source.Config
 	for _, data := range fixInputConfig {
-		cfgs = append(cfgs, &source.Config{RawYAML: data})
+		cfgs = append(cfgs, &source.Config{RawYaml: data})
 	}
 
 	// when
@@ -102,7 +102,7 @@ func TestMergeSourceConfigs(t *testing.T) {
 	// given
 	var cfgs []*source.Config
 	for _, data := range fixInputConfig {
-		cfgs = append(cfgs, &source.Config{RawYAML: data})
+		cfgs = append(cfgs, &source.Config{RawYaml: data})
 	}
 
 	// when

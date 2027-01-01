@@ -24,8 +24,8 @@ botkube version -o=short
 ### Options
 
 ```
-  -h, --help            help for version
-  -o, --output string   Output format. One of: json | pretty | short | yaml (default "pretty")
+  -h, --help[=true|false]   help for version
+  -o, --output string       Output format. One of: json | pretty | short | yaml (default "pretty")
 ```
 
 ### Options inherited from parent commands

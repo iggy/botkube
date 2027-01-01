@@ -126,9 +126,9 @@ func NewExecutorFactory(params DefaultExecutorFactoryParams) (*DefaultExecutorFa
 		return nil, err
 	}
 	return &DefaultExecutorFactory{
-		log:               params.Log,
-		cfg:               params.Cfg,
-		notifierExecutor:  notifierExecutor,
+		log:              params.Log,
+		cfg:              params.Cfg,
+		notifierExecutor: notifierExecutor,
 		pluginExecutor: NewPluginExecutor(
 			params.Log.WithField("component", "Botkube Plugin Executor"),
 			params.Cfg,

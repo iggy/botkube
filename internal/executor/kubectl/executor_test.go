@@ -65,7 +65,7 @@ func TestSetDefaultNamespace(t *testing.T) {
 				Command: tc.givenCommand,
 				Configs: []*executor.Config{
 					{
-						RawYAML: []byte(tc.givenConfig),
+						RawYaml: []byte(tc.givenConfig),
 					},
 				},
 				Context: executor.ExecuteInputContext{

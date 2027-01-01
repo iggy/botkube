@@ -25,7 +25,7 @@ botkube [flags]
 ### Options
 
 ```
-  -h, --help                          help for botkube
+  -h, --help[=true|false]             help for botkube
   -v, --verbose int/string[=simple]   Prints more verbose output. Allowed values: 0 - disable, 1 - simple, 2 - trace (default 0 - disable)
 ```
 

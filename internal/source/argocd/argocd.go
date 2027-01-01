@@ -9,15 +9,16 @@ import (
 	"time"
 
 	"github.com/avast/retry-go/v5"
+	"github.com/sirupsen/logrus"
+	"k8s.io/client-go/dynamic"
+	"k8s.io/client-go/tools/clientcmd"
+
 	"github.com/iggy/botkube/pkg/api"
 	"github.com/iggy/botkube/pkg/api/source"
 	"github.com/iggy/botkube/pkg/config"
 	"github.com/iggy/botkube/pkg/formatx"
 	"github.com/iggy/botkube/pkg/loggerx"
 	pluginx "github.com/iggy/botkube/pkg/plugin"
-	"github.com/sirupsen/logrus"
-	"k8s.io/client-go/dynamic"
-	"k8s.io/client-go/tools/clientcmd"
 )
 
 var _ source.Source = (*Source)(nil)

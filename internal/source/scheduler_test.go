@@ -40,7 +40,7 @@ func TestStartingUniqueProcesses(t *testing.T) {
 	assertStarter := func(ctx context.Context, isInteractivitySupported bool, pluginName string, pluginConfig *source.Config, sources []string) error {
 		// then configs are specified in a proper order
 		var expConfig = &source.Config{
-			RawYAML: mustYAMLMarshal(t, givenCfg.Sources[sources[0]].Plugins[pluginName].Config),
+			RawYaml: mustYAMLMarshal(t, givenCfg.Sources[sources[0]].Plugins[pluginName].Config),
 		}
 		assert.Equal(t, expConfig, pluginConfig)
 

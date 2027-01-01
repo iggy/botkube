@@ -17,11 +17,12 @@ import (
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/iggy/botkube/pkg/api"
-	"github.com/iggy/botkube/pkg/api/source"
 	"github.com/sashabaranov/go-openai"
 	"github.com/sirupsen/logrus"
 	"k8s.io/apimachinery/pkg/util/wait"
+
+	"github.com/iggy/botkube/pkg/api"
+	"github.com/iggy/botkube/pkg/api/source"
 )
 
 const (

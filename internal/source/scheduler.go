@@ -259,7 +259,7 @@ func (d *Scheduler) generatePluginConfig(ctx context.Context, isInteractivitySup
 			return fmt.Errorf("while marshaling config for %s from source %s : %w", pluginName, sourceName, err)
 		}
 		pluginConfig := &source.Config{
-			RawYAML: rawYAML,
+			RawYaml: rawYAML,
 		}
 		config := PluginDispatch{
 			ctx:                      ctx,

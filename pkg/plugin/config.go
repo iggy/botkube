@@ -61,7 +61,7 @@ func mergeConfigs(defaults any, configs enumerable, dest any) error {
 	}
 	issues := multierror.New()
 	configs.Each(func(getter yamlConfigGetter) {
-		err := k.Load(rawbytes.Provider(getter.GetRawYAML()), yaml.Parser())
+		err := k.Load(rawbytes.Provider(getter.GetRawYaml()), yaml.Parser())
 		if err != nil {
 			issues = multierror.Append(issues, err)
 		}
@@ -82,7 +82,7 @@ func mergeConfigs(defaults any, configs enumerable, dest any) error {
 
 type (
 	yamlConfigGetter interface {
-		GetRawYAML() []byte
+		GetRawYaml() []byte
 	}
 	enumerable interface {
 		Each(handler func(getter yamlConfigGetter))
