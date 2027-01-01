@@ -5,9 +5,10 @@ import (
 	"fmt"
 	"text/template"
 
+	"slices"
+
 	sprig "github.com/go-task/slim-sprig"
 	"github.com/sirupsen/logrus"
-	"golang.org/x/exp/slices"
 
 	"github.com/iggy/botkube/internal/source/kubernetes/commander"
 	"github.com/iggy/botkube/internal/source/kubernetes/config"

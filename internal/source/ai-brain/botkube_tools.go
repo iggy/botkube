@@ -7,12 +7,13 @@ import (
 	"net/http"
 	"strings"
 
+	"go.opentelemetry.io/otel/trace"
+	"gopkg.in/yaml.v3"
+
 	cfginternal "github.com/iggy/botkube/internal/config"
 	"github.com/iggy/botkube/pkg/config"
 	"github.com/iggy/botkube/pkg/httpx"
 	"github.com/iggy/botkube/pkg/ptr"
-	"go.opentelemetry.io/otel/trace"
-	"gopkg.in/yaml.v3"
 )
 
 const (

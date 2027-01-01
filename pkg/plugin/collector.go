@@ -1,8 +1,10 @@
 package plugin
 
 import (
+	"maps"
+	"slices"
+
 	"github.com/sirupsen/logrus"
-	"golang.org/x/exp/maps"
 
 	"github.com/iggy/botkube/pkg/config"
 )
@@ -138,5 +140,5 @@ func (c *Collector) GetAllEnabledAndUsedPlugins(cfg *config.Config) ([]string, [
 		}
 	}
 
-	return maps.Keys(usedExecutorPlugins), maps.Keys(usedSourcePlugins)
+	return slices.Sorted(maps.Keys(usedExecutorPlugins)), slices.Sorted(maps.Keys(usedSourcePlugins))
 }

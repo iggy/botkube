@@ -110,6 +110,9 @@ func run(ctx context.Context) (err error) {
 		return reportFatalError("while creating K8s clientset", err)
 	}
 	botkubeVersion, k8sVer, err := findVersions(k8sCli)
+	if err != nil {
+		return reportFatalError("while finding versions", err)
+	}
 	if err = statusReporter.ReportDeploymentConnectionInit(ctx, k8sVer); err != nil {
 		return reportFatalError("while reporting botkube connection initialization", err)
 	}

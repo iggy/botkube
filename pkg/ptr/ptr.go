@@ -1,6 +1,8 @@
 package ptr
 
 import (
+	"cmp"
+
 	"golang.org/x/exp/constraints"
 )
 
@@ -28,7 +30,7 @@ type Primitives interface {
 		constraints.Unsigned |
 		constraints.Integer |
 		constraints.Float |
-		constraints.Ordered | ~bool
+		cmp.Ordered | ~bool
 }
 
 // ToValue returns value for a given pointer input type.

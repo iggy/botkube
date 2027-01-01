@@ -2,12 +2,11 @@ package x
 
 import (
 	"fmt"
+	"maps"
 	"regexp"
-	"sort"
+	"slices"
 	"strings"
 	"sync"
-
-	"golang.org/x/exp/maps"
 
 	"github.com/iggy/botkube/internal/executor/x/state"
 	"github.com/iggy/botkube/internal/executor/x/template"
@@ -64,8 +63,7 @@ func (r *Renderer) Get(output string) (Render, error) {
 	if found {
 		return printer, nil
 	}
-	keys := maps.Keys(r.renderer)
-	for _, key := range keys {
+	for key := range maps.Keys(r.renderer) {
 		matched, err := regexp.MatchString(key, output)
 		if err != nil {
 			continue
@@ -78,11 +76,5 @@ func (r *Renderer) Get(output string) (Render, error) {
 }
 
 func (r *Renderer) availablePrinters() string {
-	out := make([]string, 0, len(r.renderer))
-	for key := range r.renderer {
-		out = append(out, key)
-	}
-
-	sort.Strings(out)
-	return strings.Join(out, " | ")
+	return strings.Join(slices.Sorted(maps.Keys(r.renderer)), " | ")
 }

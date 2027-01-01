@@ -17,7 +17,6 @@ import (
 	"github.com/iggy/botkube/pkg/api/source"
 	"github.com/iggy/botkube/pkg/bot"
 	"github.com/iggy/botkube/pkg/bot/interactive"
-	"github.com/iggy/botkube/pkg/config"
 	"github.com/iggy/botkube/pkg/notifier"
 	"github.com/iggy/botkube/pkg/plugin"
 )
@@ -283,11 +282,6 @@ func (d *Dispatcher) reportAuditEvent(ctx context.Context, pluginName string, ev
 		},
 	}
 	return d.auditReporter.ReportSourceAuditEvent(ctx, e)
-}
-
-type genericNotifier interface {
-	IntegrationName() config.CommPlatformIntegration
-	Type() config.IntegrationType
 }
 
 func (d *Dispatcher) commonSourceCtxForDispatch(in PluginDispatch) source.CommonSourceContext {

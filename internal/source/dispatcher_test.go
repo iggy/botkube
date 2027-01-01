@@ -3,9 +3,10 @@ package source
 import (
 	"testing"
 
-	"github.com/iggy/botkube/pkg/loggerx"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/iggy/botkube/pkg/loggerx"
 )
 
 type recordingObserver struct {

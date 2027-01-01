@@ -3,7 +3,7 @@ package kubectl
 import (
 	"fmt"
 
-	"golang.org/x/exp/slices"
+	"slices"
 
 	"github.com/iggy/botkube/internal/executor/kubectl/builder"
 	"github.com/iggy/botkube/pkg/api/executor"

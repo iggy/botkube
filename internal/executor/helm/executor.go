@@ -7,6 +7,7 @@ import (
 	"os"
 
 	"github.com/alexflint/go-arg"
+
 	"github.com/iggy/botkube/pkg/api"
 	"github.com/iggy/botkube/pkg/api/executor"
 	pluginx "github.com/iggy/botkube/pkg/plugin"

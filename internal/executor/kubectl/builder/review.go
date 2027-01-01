@@ -4,8 +4,9 @@ import (
 	"context"
 	"fmt"
 
+	"slices"
+
 	"github.com/sirupsen/logrus"
-	"golang.org/x/exp/slices"
 	authv1 "k8s.io/api/authorization/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	v1 "k8s.io/client-go/kubernetes/typed/authorization/v1"

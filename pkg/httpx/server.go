@@ -27,10 +27,14 @@ func NewServer(log logrus.FieldLogger, addr string, handler http.Handler) *Serve
 
 // Serve starts the HTTP server and blocks unil the channel is closed or an error occurs.
 func (s *Server) Serve(ctx context.Context) error {
+	//nolint:gosec // G118: the parent ctx is already canceled by the time Shutdown runs, so a fresh
+	// background context with a timeout is intentional: it lets in-flight requests finish.
 	go func() {
 		<-ctx.Done()
 		s.log.Info("Shutdown requested. Finishing...")
-		if err := s.srv.Shutdown(context.Background()); err != nil {
+		shutdownCtx, cancel := context.WithTimeout(context.Background(), readHeaderTimeout)
+		defer cancel()
+		if err := s.srv.Shutdown(shutdownCtx); err != nil {
 			s.log.Error("while shutting down server: %w", err)
 		}
 	}()

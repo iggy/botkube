@@ -6,10 +6,11 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/sirupsen/logrus"
+
 	"github.com/iggy/botkube/pkg/api"
 	"github.com/iggy/botkube/pkg/api/source"
 	"github.com/iggy/botkube/pkg/loggerx"
-	"github.com/sirupsen/logrus"
 )
 
 var _ source.Source = (*Source)(nil)
