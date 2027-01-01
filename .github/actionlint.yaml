@@ -1,0 +1,9 @@
+# actionlint configuration
+# https://github.com/rhysd/actionlint/blob/main/docs/config.md
+#
+# actionlint ships a fixed list of known GitHub-hosted runner labels and does
+# not pick up newly released images automatically. Declare the newer labels here
+# so they are not reported as unknown.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04
